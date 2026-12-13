@@ -2,8 +2,8 @@
 
 Facter.add(:syslog_ng) do
   setcode do
-    if Facter::Util::Resolution.which('syslog-ng')
-      output = Facter::Util::Resolution.exec('syslog-ng --version').lines
+    if Facter::Core::Execution.which('syslog-ng')
+      output = Facter::Core::Execution.execute('syslog-ng --version').lines
       facts = {}
       output.each do |e|
         next unless e =~ %r{^([^:]*):\s*(.*)}
